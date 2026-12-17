@@ -26,14 +26,12 @@
 #'   Meinshausen, N. (2006). Quantile Regression Forests. Journal of Machine
 #'   Learning Research, 7, 983-999.
 #' @examples
-#' \donttest{
 #' set.seed(123)
 #' n <- 300
 #' X <- cbind(rnorm(n), rnorm(n))
 #' Y <- as.numeric(0.5 + X %*% c(1, -1) + rt(n, df = 3))  # heavy-tailed errors
 #' rf_eq_estimate(Y, X, x0 = c(0, 0), K_grid = c(1, 3, 5), L = 2, ntr = 500L)
 #' # true value is 0.5
-#' }
 #' @export
 rf_eq_estimate <- function(Y, X, x0, nsize = 20, c_band = 1, K_grid, L = 5, ntr = 1000L) {
   X <- as.matrix(X)

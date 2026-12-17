@@ -2,7 +2,8 @@
 #'
 #' For each fold, fits a 1000-tree quantile regression forest on the other
 #' folds and computes the out-of-fold mean squared error of the DARE
-#' prediction for every candidate K.
+#' prediction for every candidate K. Folds are drawn at random; call
+#' [set.seed()] beforehand for reproducible results.
 #'
 #' @param Y Numeric vector length n.
 #' @param X Numeric matrix/data.frame n x p.
@@ -11,6 +12,13 @@
 #' @param h Numeric bandwidth.
 #' @param nsize Integer, nodesize for quantregForest.
 #' @return A list with K_opt, avg_MSE, and MSE_mat.
+#' @examples
+#' set.seed(1)
+#' n <- 150
+#' X <- cbind(rnorm(n), rnorm(n))
+#' Y <- as.numeric(0.5 + X %*% c(1, -1) + rt(n, df = 3))
+#' cv <- cv_select_K_ml(Y, X, K_grid = c(1, 3), L = 2, h = n^(-1/5), nsize = 20)
+#' cv$K_opt
 #' @export
 cv_select_K_ml <- function(Y, X, K_grid, L, h, nsize) {
   X <- as.matrix(X)

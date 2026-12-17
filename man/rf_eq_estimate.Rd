@@ -40,14 +40,12 @@ The bandwidth is \eqn{h = c_{band} \, n^{-1/5}} and \code{mtry} is
 1000 trees; \code{ntr} sets the number of trees of the final forest only.
 }
 \examples{
-\donttest{
 set.seed(123)
 n <- 300
 X <- cbind(rnorm(n), rnorm(n))
 Y <- as.numeric(0.5 + X \%*\% c(1, -1) + rt(n, df = 3))  # heavy-tailed errors
 rf_eq_estimate(Y, X, x0 = c(0, 0), K_grid = c(1, 3, 5), L = 2, ntr = 500L)
 # true value is 0.5
-}
 }
 \references{
 Dai, S. (2025). Distributionally Adaptive Regression
